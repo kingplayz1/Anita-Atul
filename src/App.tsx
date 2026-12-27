@@ -103,8 +103,11 @@ function WeddingAppContent() {
     []
   );
   const initialInviteSlug = urlParams.get('invite');
+  const initialAdminMode = urlParams.get('admin') === '1';
 
-  const [viewMode, setViewMode] = useState<'invite' | 'admin'>('invite');
+  const [viewMode, setViewMode] = useState<'invite' | 'admin'>(
+    initialAdminMode ? 'admin' : 'invite'
+  );
   const [globalSettings, setGlobalSettings] =
     useState<WeddingSettingsDoc>(DEFAULT_SETTINGS);
   const [activeInvite, setActiveInvite] = useState<InvitationDoc | null>(null);
@@ -339,7 +342,12 @@ function WeddingAppContent() {
             }
           }}
           onPreviewInvite={(id) => void handlePreviewInviteFromAdmin(id)}
-          onExitAdmin={() => setViewMode('invite')}
+          onExitAdmin={() => {
+            const nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.delete('admin');
+            window.history.replaceState({}, '', nextUrl.toString());
+            setViewMode('invite');
+          }}
         />
       </>
     );
@@ -715,10 +723,10 @@ function WeddingAppContent() {
                   &amp;
                 </span>
                 <span
-                  className={`block font-script font-normal ${
+                  className={`block font-display font-medium tracking-tight ${
                     colorScheme === 'midnight-gold' ? 'text-[#F6B8D3]' : 'text-[#741B40]'
                   }`}
-                  style={{ fontSize: 'clamp(4rem, 8.8vw, 6.6rem)' }}
+                  style={{ fontSize: 'clamp(3.2rem, 7.6vw, 5.4rem)' }}
                 >
                   Atul
                 </span>

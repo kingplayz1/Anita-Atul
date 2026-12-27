@@ -246,7 +246,7 @@ export const StitchedFamilyFolio: React.FC<StitchedFamilyFolioProps> = ({
                 <div className="text-xs font-ui font-semibold uppercase tracking-widest text-[#7A4B12]">
                   Groom
                 </div>
-                <h3 className="font-script text-5xl sm:text-6xl font-normal text-[#741B40]">
+                <h3 className="font-display text-4xl sm:text-5xl font-medium text-[#741B40]">
                   Atul
                 </h3>
                 <p className="text-sm font-medium leading-relaxed text-[#3F2B34]">
@@ -281,10 +281,20 @@ export const StitchedFamilyFolio: React.FC<StitchedFamilyFolioProps> = ({
               opacity: coverOpacity,
               visibility: isFullyOpen ? 'hidden' : 'visible',
             }}
-            className={`dori-folio-cover z-20 flex flex-col items-center justify-between text-[#FDF6EC] p-6 sm:p-10 text-center ${
+            className={`dori-folio-cover overflow-hidden z-20 flex flex-col items-center justify-between text-[#FDF6EC] p-6 sm:p-10 text-center ${
               isFullyOpen ? 'pointer-events-none' : 'cursor-pointer'
             }`}
           >
+            {/* Satin Silk Light Sheen Sweep Across Cover */}
+            <div
+              aria-hidden="true"
+              className="dori-silk-sheen absolute inset-y-0 w-1/2 pointer-events-none"
+              style={{
+                background:
+                  'linear-gradient(90deg, transparent 0%, rgba(255,236,196,0.18) 50%, transparent 100%)',
+              }}
+            />
+
             {/* Hinged Top Triangular Envelope Flap */}
             <div
               className="dori-envelope-flap pointer-events-none border-b border-[#F6D58E]/35"
@@ -349,6 +359,16 @@ export const StitchedFamilyFolio: React.FC<StitchedFamilyFolioProps> = ({
                 }}
               />
             </div>
+            <div
+              aria-hidden="true"
+              className="absolute w-24 h-24 rounded-full pointer-events-none transition-transform duration-300"
+              style={{
+                opacity: Math.max(0, 0.55 - unwind * 0.55),
+                transform: `scale(${(0.95 + unwind * 0.45).toFixed(2)})`,
+                background:
+                  'radial-gradient(circle, rgba(255,232,168,0.68) 0%, rgba(255,232,168,0) 70%)',
+              }}
+            />
             <div
               className="dori-folio-seal absolute w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[#BD8839] flex items-center justify-center font-display text-xs sm:text-sm font-semibold text-[#5E1A2E]"
               style={{

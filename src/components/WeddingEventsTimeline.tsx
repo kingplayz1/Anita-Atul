@@ -192,29 +192,6 @@ export const WeddingEventsTimeline: React.FC<WeddingEventsTimelineProps> = ({
     ['baraat-wedding', 'reception-dinner', 'vidai'].includes(e.id)
   );
 
-  const hospitalitySchedule = [
-    {
-      time: { en: '10:30 AM', hi: 'प्रातः 10:30', gu: 'સવારે 10:30' },
-      label: { en: 'Breakfast', hi: 'प्रातःकालीन जलपान', gu: 'સવારનો નાસ્તો' },
-    },
-    {
-      time: { en: '2:00 PM', hi: 'दोपहर 2:00', gu: 'બપોરે 2:00' },
-      label: { en: 'Lunch', hi: 'मध्याह्न भोज', gu: 'બપોરનું ભોજન' },
-    },
-    {
-      time: { en: '4:00 PM', hi: 'सायं 4:00', gu: 'સાંજે 4:00' },
-      label: { en: 'Tea & Snacks', hi: 'चाय एवं अल्पाहार', gu: 'ચા અને નાસ્તો' },
-    },
-    {
-      time: { en: '8:00 PM onwards', hi: 'रात्रि 8:00 से', gu: 'રાત્રે 8:00 કલાકથી' },
-      label: {
-        en: 'Wedding Dinner · RP Garden',
-        hi: 'प्रीतिभोज · आर.पी. गार्डन',
-        gu: 'શુભ ભોજન · આર.પી. ગાર્ડન',
-      },
-    },
-  ];
-
   const renderEventRow = (ev: WeddingEvent, index: number, alignRight?: boolean) => {
     const threshold = Math.min(0.6, index * 0.14);
     const localP = Math.min(1, Math.max(0, (progress - threshold) / 0.35));
@@ -241,9 +218,6 @@ export const WeddingEventsTimeline: React.FC<WeddingEventsTimelineProps> = ({
           <h4 className={`font-display text-2xl sm:text-[26px] font-semibold leading-tight ${textPrimaryClass}`}>
             {ev.title[lang]}
           </h4>
-          <div className={`text-xs sm:text-[13px] font-ui font-medium ${textMutedClass}`}>
-            {ev.venueName} · {dressCodeLabel}: {ev.dressCode[lang]}
-          </div>
           <div className={`pt-0.5 flex items-center gap-3 text-xs font-ui font-semibold ${alignRight ? 'sm:justify-end' : ''}`}>
             <a
               href={ev.mapsLink}
@@ -273,9 +247,9 @@ export const WeddingEventsTimeline: React.FC<WeddingEventsTimelineProps> = ({
         <FloralCornerVine />
       </div>
 
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <div className="relative z-10">
         {/* Main Illustrated Two-Day Timeline Area */}
-        <div className="lg:col-span-9 py-10 sm:py-12 px-2 sm:px-8 space-y-10">
+        <div className="py-10 sm:py-12 px-2 sm:px-8 space-y-10 max-w-5xl mx-auto">
           <div className="text-center space-y-2 max-w-xl mx-auto sm:pt-4">
             <div className={`text-xs font-ui font-semibold tracking-widest uppercase ${accentTextClass}`}>
               Anita + Atul
@@ -357,63 +331,6 @@ export const WeddingEventsTimeline: React.FC<WeddingEventsTimelineProps> = ({
             </div>
           </div>
         </div>
-
-        {/* Right Crimson Hospitality & Dining Column (Inspired by Reference Panel) */}
-        <aside className="lg:col-span-3 bg-[#8F241E] text-[#FDF6EC] p-7 sm:p-8 flex flex-col justify-between gap-8">
-          <div className="space-y-6">
-            {/* Festive Feast Decorative Header Illustration */}
-            <div className="flex items-center justify-center pt-1" aria-hidden="true">
-              <svg viewBox="0 0 120 64" className="w-28 h-14">
-                <ellipse cx="60" cy="48" rx="40" ry="11" fill="#5D1612" stroke="#E8C77B" strokeWidth="1.4" />
-                <ellipse cx="60" cy="43" rx="34" ry="8" fill="#F6D58E" />
-                <path d="M36 42 Q60 28 84 42" stroke="#C97A2B" strokeWidth="2" fill="none" />
-                <circle cx="46" cy="36" r="4" fill="#DC2626" />
-                <circle cx="60" cy="33" r="4.5" fill="#16A34A" />
-                <circle cx="74" cy="36" r="4" fill="#F59E0B" />
-              </svg>
-            </div>
-
-            <div className="space-y-1 border-b border-[#E8C77B]/35 pb-3">
-              <div className="text-xs font-ui tracking-widest uppercase text-[#F6D58E]">
-                Everyday Hospitality
-              </div>
-              <h3 className="font-display text-2xl font-semibold text-white">
-                Feast &amp; Dining
-              </h3>
-            </div>
-
-            <div className="space-y-5">
-              {hospitalitySchedule.map((item) => (
-                <div key={item.label.en} className="space-y-0.5">
-                  <div className="font-ui text-xs tracking-wider text-[#F6D58E] font-semibold">
-                    {item.time[lang]}
-                  </div>
-                  <div className="font-display text-xl italic text-white">
-                    {item.label[lang]}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-5 pt-4 border-t border-[#E8C77B]/30">
-            <div className="text-xs font-ui text-[#FBE9D0]/90 leading-relaxed">
-              {PRIMARY_VENUE.name} · Mohan Garden, Uttam Nagar, New Delhi 110059
-            </div>
-
-            {/* Circular Botanical Couple Seal ("A & A") */}
-            <div className="flex justify-center pt-1">
-              <div className="w-24 h-24 rounded-full border border-[#E8C77B]/75 flex flex-col items-center justify-center relative">
-                <div className="font-display text-2xl font-semibold tracking-wider text-white">
-                  A <span className="text-[#F6D58E] italic">&amp;</span> A
-                </div>
-                <div className="text-[10px] font-ui tracking-widest text-[#F6D58E]">
-                  31 · 01 · 2027
-                </div>
-              </div>
-            </div>
-          </div>
-        </aside>
       </div>
     </div>
   );

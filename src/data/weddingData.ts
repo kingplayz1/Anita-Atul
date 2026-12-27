@@ -201,7 +201,8 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     venueAddress:
       'Deepak Vihar Extn., Near Raghuvir Singh School, 40 feet Road, Mohan Garden, Uttam Nagar, New Delhi 110059',
     mapsQuery: 'RP Garden Mohan Garden Uttam Nagar New Delhi 110059',
-    mapsLink: 'https://maps.app.goo.gl/RxTzBThPLbJd4xWM7',
+    mapsLink:
+      'https://www.google.com/maps/place/Gali+No.+5,+Panchshil+Enclave,+Deepak+Vihar,+Vikas+Nagar,+Delhi,+110059/@28.6388325,77.040295,65m/data=!3m1!1e3!4m6!3m5!1s0x390d05119622834b:0x35b6b615a02e591d!8m2!3d28.6389089!4d77.0403128!16s%2Fg%2F11jvm1b475!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
     dressCode: {
       en: 'Regal Indian Heritage Attire',
       hi: 'शाही पारंपरिक परिधान',
@@ -234,7 +235,8 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     venueAddress:
       'Deepak Vihar Extn., Near Raghuvir Singh School, 40 feet Road, Mohan Garden, Uttam Nagar, New Delhi 110059',
     mapsQuery: 'RP Garden Mohan Garden Uttam Nagar New Delhi 110059',
-    mapsLink: 'https://maps.app.goo.gl/RxTzBThPLbJd4xWM7',
+    mapsLink:
+      'https://www.google.com/maps/place/Gali+No.+5,+Panchshil+Enclave,+Deepak+Vihar,+Vikas+Nagar,+Delhi,+110059/@28.6388325,77.040295,65m/data=!3m1!1e3!4m6!3m5!1s0x390d05119622834b:0x35b6b615a02e591d!8m2!3d28.6389089!4d77.0403128!16s%2Fg%2F11jvm1b475!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
     dressCode: {
       en: 'Gold, Ivory & Classic Silks',
       hi: 'गोल्ड, आइवरी एवं सिल्क',
@@ -267,7 +269,8 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     venueAddress:
       'Deepak Vihar Extn., Mohan Garden, Uttam Nagar, New Delhi 110059',
     mapsQuery: 'RP Garden Mohan Garden Uttam Nagar New Delhi 110059',
-    mapsLink: 'https://maps.app.goo.gl/RxTzBThPLbJd4xWM7',
+    mapsLink:
+      'https://www.google.com/maps/place/Gali+No.+5,+Panchshil+Enclave,+Deepak+Vihar,+Vikas+Nagar,+Delhi,+110059/@28.6388325,77.040295,65m/data=!3m1!1e3!4m6!3m5!1s0x390d05119622834b:0x35b6b615a02e591d!8m2!3d28.6389089!4d77.0403128!16s%2Fg%2F11jvm1b475!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
     dressCode: {
       en: 'Subtle Morning Silk',
       hi: 'सौम्य प्रातःकालीन परिधान',

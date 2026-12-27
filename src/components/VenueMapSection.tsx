@@ -8,7 +8,7 @@ import {
   useMap,
   useMapsLibrary,
 } from '@vis.gl/react-google-maps';
-import { ExternalLink, MapPin, Navigation, Phone } from 'lucide-react';
+import { ExternalLink, MapPin, Navigation } from 'lucide-react';
 import { PRIMARY_VENUE } from '../data/weddingData';
 import { LanguageCode } from '../firebase';
 
@@ -195,14 +195,6 @@ export const VenueMapSection: React.FC<VenueMapSectionProps> = ({
               <MapPin className={`w-4 h-4 mt-1 shrink-0 ${accentTextClass}`} />
               <div className={`leading-relaxed ${textPrimaryClass}`}>
                 {PRIMARY_VENUE.address}
-              </div>
-            </div>
-
-            <div className={`flex items-start gap-3 text-xs font-ui ${textMutedClass}`}>
-              <Phone className={`w-4 h-4 mt-0.5 shrink-0 ${accentTextClass}`} />
-              <div>
-                <div>Concierge Desk: {PRIMARY_VENUE.conciergePhone}</div>
-                <div>Hospitality Desk: {PRIMARY_VENUE.hospitalityDesk}</div>
               </div>
             </div>
           </div>

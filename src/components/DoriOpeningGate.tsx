@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { GENERATED_ASSETS } from '../data/weddingData';
 import {
   EmbroideredBirdGardenFooterSvg,
   EmbroideredFloralCornerSvg,
@@ -151,34 +150,62 @@ export const DoriOpeningGate: React.FC<DoriOpeningGateProps> = ({
 
       {/* Left Woven Lavender-Lilac Raw Silk Panel */}
       <div
-        className="dori-lavender-silk absolute inset-y-0 left-0 w-1/2 border-r border-white/45 transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] origin-left overflow-hidden"
+        className="dori-lavender-silk absolute inset-y-0 left-0 w-1/2 border-r border-white/45 transition-transform duration-[1150ms] ease-[cubic-bezier(0.22,1,0.36,1)] origin-left overflow-hidden"
         style={{
-          boxShadow: 'inset -14px 0 36px rgba(72, 42, 74, 0.14)',
+          boxShadow: 'inset -18px 0 42px rgba(72, 42, 74, 0.16)',
           transform: isParting
-            ? 'translateX(-103%) rotateY(-36deg)'
-            : 'translateX(0) rotateY(0deg)',
+            ? 'translateX(-104%) rotateY(-38deg)'
+            : `translateX(${(-pullX * 0.08).toFixed(1)}px) rotateY(${(-pullProgress * 2.2).toFixed(1)}deg)`,
         }}
       >
+        <div
+          aria-hidden="true"
+          className="dori-silk-sheen absolute inset-y-0 w-1/2 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(90deg, transparent 0%, rgba(255,248,252,0.32) 50%, transparent 100%)',
+          }}
+        />
         {/* Top-Left Embroidered Peony & Wisteria Cascade */}
         <EmbroideredFloralCornerSvg className="absolute -top-2 -left-2 w-40 sm:w-64 lg:w-72 opacity-95 pointer-events-none" />
       </div>
 
       {/* Right Woven Lavender-Lilac Raw Silk Panel */}
       <div
-        className="dori-lavender-silk absolute inset-y-0 right-0 w-1/2 border-l border-white/45 transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] origin-right overflow-hidden"
+        className="dori-lavender-silk absolute inset-y-0 right-0 w-1/2 border-l border-white/45 transition-transform duration-[1150ms] ease-[cubic-bezier(0.22,1,0.36,1)] origin-right overflow-hidden"
         style={{
-          boxShadow: 'inset 14px 0 36px rgba(72, 42, 74, 0.14)',
+          boxShadow: 'inset 18px 0 42px rgba(72, 42, 74, 0.16)',
           transform: isParting
-            ? 'translateX(103%) rotateY(36deg)'
-            : 'translateX(0) rotateY(0deg)',
+            ? 'translateX(104%) rotateY(38deg)'
+            : `translateX(${(pullX * 0.08).toFixed(1)}px) rotateY(${(pullProgress * 2.2).toFixed(1)}deg)`,
         }}
       >
+        <div
+          aria-hidden="true"
+          className="dori-silk-sheen absolute inset-y-0 w-1/2 pointer-events-none"
+          style={{
+            animationDelay: '1.2s',
+            background:
+              'linear-gradient(90deg, transparent 0%, rgba(255,248,252,0.32) 50%, transparent 100%)',
+          }}
+        />
         {/* Top-Right Embroidered Peony & Wisteria Cascade */}
         <EmbroideredFloralCornerSvg
           flipX
           className="absolute -top-2 -right-2 w-40 sm:w-64 lg:w-72 opacity-95 pointer-events-none"
         />
       </div>
+
+      {/* Luminous Golden Silk Parting Seam */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-24 pointer-events-none transition-opacity duration-500 z-10"
+        style={{
+          opacity: isParting ? 0 : 0.25 + pullProgress * 0.55 + (isPulling ? 0.65 : 0),
+          background:
+            'radial-gradient(ellipse at center, rgba(255,235,184,0.75) 0%, rgba(255,235,184,0) 70%)',
+        }}
+      />
 
       {/* Bottom Embroidered Floral Meadow & Facing Royal Birds */}
       <div
@@ -229,8 +256,8 @@ export const DoriOpeningGate: React.FC<DoriOpeningGateProps> = ({
               &amp;
             </div>
             <div
-              className="font-script text-[#83234B] leading-[1.05]"
-              style={{ fontSize: 'clamp(2.75rem, 5.5vw, 4rem)' }}
+              className="font-display font-normal text-[#83234B] tracking-tight leading-[1.05]"
+              style={{ fontSize: 'clamp(2.25rem, 4.5vw, 3.35rem)' }}
             >
               {groomName}
             </div>
@@ -260,6 +287,17 @@ export const DoriOpeningGate: React.FC<DoriOpeningGateProps> = ({
           aria-label="Pull the pearls or tap ribbon to open wedding invitation"
           className="relative w-full flex flex-col items-center cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-[#742848] touch-none"
         >
+          {/* Responsive Golden Silk Glow Behind Satin Knot */}
+          <div
+            aria-hidden="true"
+            className="absolute top-2 left-1/2 -translate-x-1/2 w-52 h-40 rounded-full pointer-events-none transition-all duration-300"
+            style={{
+              opacity: ribbonPulled ? 0 : 0.25 + pullProgress * 0.65,
+              transform: `scale(${(0.95 + pullProgress * 0.3).toFixed(2)})`,
+              background:
+                'radial-gradient(circle, rgba(255,233,178,0.72) 0%, rgba(235,180,196,0.22) 55%, rgba(255,233,178,0) 76%)',
+            }}
+          />
           {/* Full-width Horizontal Mauve-Rose Satin Ribbon */}
           <div
             className="absolute inset-x-0 top-[26%] h-9 sm:h-12 flex pointer-events-none"
