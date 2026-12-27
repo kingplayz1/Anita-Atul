@@ -68,8 +68,7 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     venueName: 'Gupta Residence (Home)',
     venueAddress: 'Mohan Garden, Uttam Nagar, New Delhi 110059',
     mapsQuery: 'Mohan Garden Uttam Nagar New Delhi 110059',
-    mapsLink:
-      'https://www.google.com/maps/search/?api=1&query=Mohan+Garden+Uttam+Nagar+New+Delhi+110059',
+    mapsLink: 'https://maps.app.goo.gl/Yc7EwF6pPdwXPH5m8',
     dressCode: {
       en: 'Ivory & Saffron Traditional',
       hi: 'आइवरी एवं केसरिया पारंपरिक परिधान',
@@ -101,8 +100,7 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     venueName: 'Sunlit Courtyard Lawn',
     venueAddress: 'Block C Courtyard, Mohan Garden, New Delhi 110059',
     mapsQuery: 'Mohan Garden Block C Uttam Nagar New Delhi 110059',
-    mapsLink:
-      'https://www.google.com/maps/search/?api=1&query=Mohan+Garden+Uttam+Nagar+New+Delhi+110059',
+    mapsLink: 'https://maps.app.goo.gl/Yc7EwF6pPdwXPH5m8',
     dressCode: {
       en: 'Marigold Yellow & Ivory',
       hi: 'पीला और आइवरी एथनिक',
@@ -134,8 +132,7 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     venueName: 'Emerald Verandah',
     venueAddress: 'Uttam Nagar East Courtyard, New Delhi 110059',
     mapsQuery: 'Uttam Nagar East New Delhi 110059',
-    mapsLink:
-      'https://www.google.com/maps/search/?api=1&query=Uttam+Nagar+East+New+Delhi+110059',
+    mapsLink: 'https://maps.app.goo.gl/Yc7EwF6pPdwXPH5m8',
     dressCode: {
       en: 'Sage, Emerald & Floral Silk',
       hi: 'हरा एवं फ्लोरल सिल्क',
@@ -167,8 +164,7 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     venueName: 'Dwarka Heritage Ballroom',
     venueAddress: 'Sector 3, Dwarka Mor, New Delhi 110078',
     mapsQuery: 'Dwarka Mor New Delhi 110078',
-    mapsLink:
-      'https://www.google.com/maps/search/?api=1&query=Dwarka+Mor+New+Delhi+110078',
+    mapsLink: 'https://maps.app.goo.gl/Yc7EwF6pPdwXPH5m8',
     dressCode: {
       en: 'Royal Velvet & Gold Accent',
       hi: 'रॉयल इंडो-वेस्टर्न एवं गोल्ड',
@@ -201,8 +197,7 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     venueAddress:
       'Deepak Vihar Extn., Near Raghuvir Singh School, 40 feet Road, Mohan Garden, Uttam Nagar, New Delhi 110059',
     mapsQuery: 'RP Garden Mohan Garden Uttam Nagar New Delhi 110059',
-    mapsLink:
-      'https://www.google.com/maps/place/Gali+No.+5,+Panchshil+Enclave,+Deepak+Vihar,+Vikas+Nagar,+Delhi,+110059/@28.6388325,77.040295,65m/data=!3m1!1e3!4m6!3m5!1s0x390d05119622834b:0x35b6b615a02e591d!8m2!3d28.6389089!4d77.0403128!16s%2Fg%2F11jvm1b475!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
+    mapsLink: 'https://maps.app.goo.gl/cMcQbiBF9jDNUfzE8',
     dressCode: {
       en: 'Regal Indian Heritage Attire',
       hi: 'शाही पारंपरिक परिधान',
@@ -235,8 +230,7 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     venueAddress:
       'Deepak Vihar Extn., Near Raghuvir Singh School, 40 feet Road, Mohan Garden, Uttam Nagar, New Delhi 110059',
     mapsQuery: 'RP Garden Mohan Garden Uttam Nagar New Delhi 110059',
-    mapsLink:
-      'https://www.google.com/maps/place/Gali+No.+5,+Panchshil+Enclave,+Deepak+Vihar,+Vikas+Nagar,+Delhi,+110059/@28.6388325,77.040295,65m/data=!3m1!1e3!4m6!3m5!1s0x390d05119622834b:0x35b6b615a02e591d!8m2!3d28.6389089!4d77.0403128!16s%2Fg%2F11jvm1b475!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
+    mapsLink: 'https://maps.app.goo.gl/cMcQbiBF9jDNUfzE8',
     dressCode: {
       en: 'Gold, Ivory & Classic Silks',
       hi: 'गोल्ड, आइवरी एवं सिल्क',
@@ -269,8 +263,7 @@ export const WEDDING_EVENTS: WeddingEvent[] = [
     venueAddress:
       'Deepak Vihar Extn., Mohan Garden, Uttam Nagar, New Delhi 110059',
     mapsQuery: 'RP Garden Mohan Garden Uttam Nagar New Delhi 110059',
-    mapsLink:
-      'https://www.google.com/maps/place/Gali+No.+5,+Panchshil+Enclave,+Deepak+Vihar,+Vikas+Nagar,+Delhi,+110059/@28.6388325,77.040295,65m/data=!3m1!1e3!4m6!3m5!1s0x390d05119622834b:0x35b6b615a02e591d!8m2!3d28.6389089!4d77.0403128!16s%2Fg%2F11jvm1b475!5m1!1e2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D',
+    mapsLink: 'https://maps.app.goo.gl/cMcQbiBF9jDNUfzE8',
     dressCode: {
       en: 'Subtle Morning Silk',
       hi: 'सौम्य प्रातःकालीन परिधान',

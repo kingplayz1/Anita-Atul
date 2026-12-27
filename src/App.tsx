@@ -813,7 +813,7 @@ function WeddingAppContent() {
           >
             {envelopeProgress > 0.55
               ? 'Family Invitation Unsealed'
-              : 'Scroll to Unseal Family Envelope'}
+              : 'Click to Open Family Envelope'}
           </span>
 
           {/* Vertical Silk Cord with Live Synced Descending Gold Pearl */}

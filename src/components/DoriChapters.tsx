@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { RotateCcw } from 'lucide-react';
+import { MailOpen, RotateCcw, X } from 'lucide-react';
 import { InvitationDoc, LanguageCode } from '../firebase';
 import {
   AtmosphereLayer,
@@ -38,12 +38,7 @@ export const StitchedFamilyFolio: React.FC<StitchedFamilyFolioProps> = ({
   onProgressChange,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const scrollP = useScrollProgress(containerRef, {
-    startOffset: 0.94,
-    endOffset: 0.42,
-  });
-
-  const [overrideTarget, setOverrideTarget] = useState<'auto' | 'open' | 'closed'>('auto');
+  const [targetState, setTargetState] = useState<'open' | 'closed'>('closed');
   const [burstTrigger, setBurstTrigger] = useState(0);
   const burstFiredRef = useRef(false);
 
@@ -64,8 +59,7 @@ export const StitchedFamilyFolio: React.FC<StitchedFamilyFolioProps> = ({
     onProgressChange?.(animatedP);
   }, [animatedP, onProgressChange]);
 
-  const targetP =
-    overrideTarget === 'open' ? 1 : overrideTarget === 'closed' ? 0 : scrollP;
+  const targetP = targetState === 'open' ? 1 : 0;
 
   useEffect(() => {
     if (
@@ -76,25 +70,26 @@ export const StitchedFamilyFolio: React.FC<StitchedFamilyFolioProps> = ({
       return;
     }
 
+    const startP = currentPRef.current;
+    if (Math.abs(targetP - startP) < 0.002) {
+      currentPRef.current = targetP;
+      setAnimatedP(targetP);
+      return;
+    }
+
+    const durationMs = targetP > startP ? 2900 : 1400;
     let rafId = 0;
+    let startTime: number | null = null;
 
-    const tick = () => {
-      const current = currentPRef.current;
-      const diff = targetP - current;
+    const easeInOutSine = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
 
-      if (Math.abs(diff) < 0.0025) {
-        currentPRef.current = targetP;
-        setAnimatedP(targetP);
-        if (targetP > 0.25 && !burstFiredRef.current) {
-          burstFiredRef.current = true;
-          setBurstTrigger((c) => c + 1);
-        }
-        return;
-      }
+    const tick = (now: number) => {
+      if (startTime === null) startTime = now;
+      const elapsed = now - startTime;
+      const rawT = Math.min(1, elapsed / durationMs);
+      const eased = easeInOutSine(rawT);
+      const next = Math.min(1, Math.max(0, startP + (targetP - startP) * eased));
 
-      // Smooth exponential glide toward target so both scroll & click unseal smoothly
-      const step = diff * 0.075;
-      const next = Math.min(1, Math.max(0, current + step));
       currentPRef.current = next;
       setAnimatedP(next);
 
@@ -105,7 +100,12 @@ export const StitchedFamilyFolio: React.FC<StitchedFamilyFolioProps> = ({
         burstFiredRef.current = false;
       }
 
-      rafId = window.requestAnimationFrame(tick);
+      if (rawT < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        currentPRef.current = targetP;
+        setAnimatedP(targetP);
+      }
     };
 
     rafId = window.requestAnimationFrame(tick);
@@ -119,10 +119,10 @@ export const StitchedFamilyFolio: React.FC<StitchedFamilyFolioProps> = ({
     return v * v * (3 - 2 * v);
   };
 
-  const unwind = smoothstep(0.0, 0.32);
-  const flap = smoothstep(0.12, 0.56);
-  const turn = smoothstep(0.24, 0.78);
-  const letter = smoothstep(0.38, 0.94);
+  const unwind = smoothstep(0.0, 0.34);
+  const flap = smoothstep(0.16, 0.58);
+  const turn = smoothstep(0.32, 0.86);
+  const letter = smoothstep(0.52, 1.0);
 
   const isFullyOpen = turn >= 0.985;
   const coverOpacity = Math.max(0, 1 - Math.max(0, turn - 0.45) * 1.85);
@@ -141,28 +141,34 @@ export const StitchedFamilyFolio: React.FC<StitchedFamilyFolioProps> = ({
     if (replayTimerRef.current) window.clearTimeout(replayTimerRef.current);
     burstFiredRef.current = false;
     if (currentPRef.current > 0.6) {
-      setOverrideTarget('closed');
+      setTargetState('closed');
       replayTimerRef.current = window.setTimeout(() => {
-        setOverrideTarget('open');
-      }, 650);
+        setTargetState('open');
+      }, 1500);
     } else {
-      setOverrideTarget('open');
+      setTargetState('open');
     }
   }, [externalOpenSignal]);
 
   const handleOpenEnvelope = () => {
     if (replayTimerRef.current) window.clearTimeout(replayTimerRef.current);
     burstFiredRef.current = false;
-    setOverrideTarget('open');
+    setTargetState('open');
+  };
+
+  const handleCloseEnvelope = () => {
+    if (replayTimerRef.current) window.clearTimeout(replayTimerRef.current);
+    burstFiredRef.current = false;
+    setTargetState('closed');
   };
 
   const handleReplayEnvelope = () => {
     if (replayTimerRef.current) window.clearTimeout(replayTimerRef.current);
     burstFiredRef.current = false;
-    setOverrideTarget('closed');
+    setTargetState('closed');
     replayTimerRef.current = window.setTimeout(() => {
-      setOverrideTarget('open');
-    }, 900);
+      setTargetState('open');
+    }, 1500);
   };
 
   return (
@@ -260,14 +266,24 @@ export const StitchedFamilyFolio: React.FC<StitchedFamilyFolioProps> = ({
                 {closingLine}
               </p>
 
-              <button
-                type="button"
-                onClick={handleReplayEnvelope}
-                className="inline-flex items-center gap-1.5 text-xs font-ui font-semibold uppercase tracking-widest text-[#7A4B12] hover:text-[#5B1325] transition-colors cursor-pointer"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Replay Envelope</span>
-              </button>
+              <div className="flex flex-wrap items-center justify-center gap-5">
+                <button
+                  type="button"
+                  onClick={handleReplayEnvelope}
+                  className="inline-flex items-center gap-1.5 text-xs font-ui font-semibold uppercase tracking-widest text-[#7A4B12] hover:text-[#5B1325] transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Replay Opening</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCloseEnvelope}
+                  className="inline-flex items-center gap-1.5 text-xs font-ui font-semibold uppercase tracking-widest text-[#7A4B12] hover:text-[#5B1325] transition-colors cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>Close Envelope</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -308,21 +324,47 @@ export const StitchedFamilyFolio: React.FC<StitchedFamilyFolioProps> = ({
               <span className="w-5 h-5 border-t border-r border-[#F6D58E]" />
             </div>
 
-            <div className="relative z-10 space-y-2.5 pointer-events-none my-auto">
-              <GaneshaLineCrest className="w-9 h-9 mx-auto text-[#F6D58E]" />
-              <div className="text-[11px] sm:text-xs font-ui tracking-[0.22em] uppercase text-[#F6D58E]">
+            {/* Upper Cover Zone — Cleanly Above the Center Ribbon & Wax Seal */}
+            <div className="relative z-10 w-full flex-1 flex flex-col items-center justify-end pb-10 sm:pb-12 space-y-2 pointer-events-none">
+              <GaneshaLineCrest className="w-8 h-8 sm:w-9 sm:h-9 mx-auto text-[#F8DB9B]" />
+              <div className="text-xs sm:text-sm font-display tracking-wider text-[#FBE5B2]">
+                ॥ श्री गणेशाय नमः ॥
+              </div>
+              <div className="text-[11px] sm:text-xs font-ui font-semibold tracking-[0.24em] uppercase text-[#F6D58E]">
                 {activeInvite
-                  ? `Family Invitation · ${activeInvite.familyName}`
+                  ? `For ${activeInvite.familyName}`
                   : 'Shubh Vivah · Family Invitation'}
               </div>
-              <div className="font-display text-3xl sm:text-5xl tracking-wide text-[#FFF7EA]">
+              <div
+                className="font-display text-3xl sm:text-5xl font-medium tracking-wide text-[#FFFBF4] pt-0.5"
+                style={{ textShadow: '0 2px 12px rgba(30, 5, 14, 0.7)' }}
+              >
                 Anita &amp; Atul
               </div>
-              <div className="text-xs font-ui text-[#F6D58E]/90 pt-1">
-                Sunday, 31 January 2027 · New Delhi
+            </div>
+
+            {/* Center Spacer Reserved for Horizontal Satin Ribbon & Wax Seal */}
+            <div className="h-14 sm:h-16 shrink-0 pointer-events-none" aria-hidden="true" />
+
+            {/* Lower Cover Zone — Cleanly Below the Center Ribbon & Wax Seal */}
+            <div className="relative z-10 w-full flex-1 flex flex-col items-center justify-start pt-10 sm:pt-12 space-y-3.5 pointer-events-none">
+              <div className="space-y-1">
+                <div className="text-xs sm:text-sm font-display font-medium tracking-wide text-[#FFF4DC]">
+                  Sunday, 31 January 2027 ◆ New Delhi
+                </div>
+                <div className="text-[11px] sm:text-xs font-ui tracking-wider text-[#F6D58E]/90">
+                  With Blessings of Both Families
+                </div>
               </div>
-              <div className="pt-4 text-[11px] font-ui uppercase tracking-[0.22em] text-[#FCE6BA]/90">
-                Tap or scroll to open envelope
+              <div>
+                <span className="inline-flex items-center gap-2 px-5 py-2.5 border border-[#F6D58E]/85 bg-[#3A0B1B]/85 text-[11px] sm:text-xs font-ui font-semibold uppercase tracking-[0.22em] text-[#FFFBF4] shadow-[0_6px_18px_rgba(24,4,10,0.4)]">
+                  <MailOpen className="w-3.5 h-3.5 text-[#F6D58E]" />
+                  <span>
+                    {targetState === 'open'
+                      ? 'Opening Invitation...'
+                      : 'Click to Open Envelope'}
+                  </span>
+                </span>
               </div>
             </div>
 
