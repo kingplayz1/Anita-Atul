@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import {
   Calendar,
   ChevronDown,
@@ -976,6 +977,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <WeddingAppContent />
+      <Analytics />
     </ErrorBoundary>
   );
 }
